@@ -1,0 +1,486 @@
+@import url("https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-weight: bold;
+  font-family: "Press Start 2P";
+}
+
+body {
+  background-image: url("https://static.vecteezy.com/system/resources/previews/006/391/033/original/empty-black-backdrop-abstract-gradient-grey-background-free-photo.jpg");
+  color: white;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  height: 100vh;
+  font-weight: bold;
+  overflow-x: hidden;
+}
+
+header {
+  height: clamp(30%, 36vh, 40%);
+  border-bottom: clamp(4px, 0.5vw, 7px) solid white;
+  position: relative;
+  min-height: 200px;
+}
+
+.again {
+  position: absolute;
+  top: clamp(0.5rem, 1.5vw, 1rem);
+  left: clamp(1rem, 2vw, 2rem);
+}
+
+.home {
+  position: absolute;
+  top: clamp(0.5rem, 1.5vw, 1rem);
+  left: clamp(12rem, 20vw, 14rem);
+}
+
+.between {
+  position: absolute;
+  top: clamp(0.5rem, 1.5vw, 1rem);
+  right: clamp(1rem, 2vw, 2rem);
+  font-size: clamp(12px, 2vw, 20px);
+  white-space: nowrap;
+}
+
+h1 {
+  text-align: center;
+  font-size: clamp(20px, 4vw, 40px);
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  font-family: "Press Start 2P";
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.container {
+  display: grid;
+  height: clamp(6rem, 12vh, 8rem);
+  background: white;
+  color: black;
+  position: absolute;
+  width: clamp(10rem, 20vw, 13rem);
+  justify-content: center;
+  align-content: center;
+  font-size: clamp(24px, 4vw, 34px);
+  bottom: 0rem;
+  left: 50%;
+  transform: translate(-50%, 50%);
+}
+
+.number {
+  font-size: clamp(40px, 8vw, 60px);
+}
+
+.btns {
+  height: clamp(3rem, 6vh, 4rem);
+  width: clamp(8rem, 15vw, 10rem);
+  font-size: clamp(14px, 2.5vw, 20px);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btns:hover {
+  transform: scale(1.05);
+}
+
+.btns:active {
+  transform: scale(0.95);
+}
+
+main {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: clamp(60%, 64vh, 70%);
+  padding: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+input[type="number"] {
+  display: block;
+  height: clamp(4rem, 8vh, 6rem);
+  width: clamp(12rem, 25vw, 15rem);
+  text-align: center;
+  background-color: transparent;
+  border: clamp(2px, 0.4vw, 3px) solid white;
+  margin-bottom: clamp(1rem, 2vh, 2rem);
+  color: white;
+  font-size: clamp(20px, 4vw, 32px);
+  padding: 0.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(280px, 90vw, 32rem);
+  max-width: 100%;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  width: clamp(280px, 90vw, 32rem);
+  max-width: 100%;
+  height: auto;
+  min-height: 12rem;
+  justify-content: center;
+}
+
+.status {
+  margin-bottom: clamp(2rem, 4vh, 6rem);
+  font-size: clamp(16px, 3vw, 22px);
+  word-wrap: break-word;
+}
+
+p,
+span {
+  font-size: clamp(16px, 3vw, 22px);
+}
+
+.score,
+.highscore {
+  font-size: clamp(14px, 2.5vw, 22px);
+  margin: 0.5rem 0;
+}
+
+/* Toast Notification Styles */
+.toast {
+  position: fixed;
+  bottom: clamp(1rem, 3vh, 2rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(1.5rem, 3vw, 2rem);
+  background-color: rgba(0, 0, 0, 0.9);
+  border: clamp(2px, 0.4vw, 3px) solid white;
+  color: white;
+  font-size: clamp(14px, 2.5vw, 18px);
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+  min-width: clamp(250px, 80vw, 300px);
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  word-wrap: break-word;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.success {
+  border-color: #4ade80;
+  background-color: rgba(34, 197, 94, 0.2);
+}
+
+.toast.error {
+  border-color: #f87171;
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+.toast.warning {
+  border-color: #fbbf24;
+  background-color: rgba(245, 158, 11, 0.2);
+}
+
+/* Orientation Overlay for Mobile Portrait Mode */
+.orientation-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.orientation-overlay.show {
+  display: flex;
+}
+
+.orientation-message {
+  text-align: center;
+  padding: clamp(1.5rem, 4vw, 2rem);
+  border: clamp(3px, 0.5vw, 4px) solid white;
+  background-color: rgba(0, 0, 0, 0.8);
+  max-width: 90%;
+  margin: 1rem;
+}
+
+.rotate-icon {
+  font-size: clamp(3rem, 8vw, 4rem);
+  margin-bottom: 1rem;
+  animation: rotate 2s ease-in-out infinite;
+}
+
+@keyframes rotate {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(90deg);
+  }
+}
+
+.orientation-message h2 {
+  font-size: clamp(18px, 4vw, 24px);
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.orientation-message p {
+  font-size: clamp(14px, 3vw, 16px);
+  margin: 0.5rem 0;
+  color: white;
+  line-height: 1.6;
+}
+
+/* Tablet Responsive */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  body {
+    height: 100vh;
+  }
+
+  header {
+    height: 35%;
+  }
+
+  main {
+    height: 65%;
+  }
+
+  .home {
+    left: 13rem;
+  }
+}
+
+/* Desktop Responsive */
+@media screen and (min-width: 1025px) {
+  body {
+    height: 100vh;
+  }
+
+  main {
+    gap: 2rem;
+  }
+
+  form,
+  .right {
+    width: 32rem;
+  }
+}
+
+/* Desktop Landscape - Allow but optimize */
+@media screen and (min-width: 769px) and (orientation: landscape) {
+  main {
+    gap: 3rem;
+  }
+}
+
+/* Mobile Portrait Mode - Optimized as Primary Experience */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+  body {
+    height: 100vh;
+    min-height: 100vh;
+  }
+
+  header {
+    height: clamp(35%, 40vh, 45%);
+    min-height: 180px;
+  }
+
+  h1 {
+    font-size: clamp(18px, 5vw, 32px);
+  }
+
+  .container {
+    height: clamp(5rem, 10vh, 7rem);
+    width: clamp(9rem, 25vw, 12rem);
+    font-size: clamp(20px, 5vw, 30px);
+  }
+
+  .number {
+    font-size: clamp(36px, 8vw, 54px);
+  }
+
+  .btns {
+    height: clamp(2.5rem, 5vh, 3.5rem);
+    width: clamp(7rem, 20vw, 9rem);
+    font-size: clamp(12px, 3vw, 18px);
+  }
+
+  .again {
+    top: clamp(0.5rem, 1vh, 1rem);
+    left: clamp(0.5rem, 2vw, 1rem);
+  }
+
+  .home {
+    top: clamp(0.5rem, 1vh, 1rem);
+    left: clamp(8.5rem, 22vw, 11rem);
+  }
+
+  .between {
+    position: absolute;
+    top: clamp(4.5rem, 12vh, 6rem);
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    font-size: clamp(10px, 2.5vw, 16px);
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  main {
+    height: clamp(55%, 60vh, 65%);
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+  form {
+    width: 100%;
+    max-width: 90%;
+  }
+
+  .right {
+    width: 100%;
+    max-width: 90%;
+    align-items: center;
+    text-align: center;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    max-width: 280px;
+    height: clamp(3.5rem, 7vh, 5rem);
+    font-size: clamp(18px, 4.5vw, 28px);
+  }
+
+  .status {
+    margin-bottom: clamp(1.5rem, 3vh, 3rem);
+    font-size: clamp(14px, 3.5vw, 20px);
+  }
+
+  .score,
+  .highscore {
+    font-size: clamp(12px, 3vw, 18px);
+  }
+
+  .toast {
+    font-size: clamp(12px, 3vw, 16px);
+    padding: clamp(0.8rem, 2vw, 1.2rem) clamp(1.2rem, 3vw, 1.8rem);
+    min-width: clamp(200px, 85vw, 280px);
+  }
+}
+
+/* Mobile Landscape Mode - Show Overlay (Discourage) */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  .orientation-overlay {
+    display: flex;
+  }
+
+  body {
+    overflow: hidden;
+  }
+}
+
+/* Small Mobile Landscape */
+@media screen and (max-width: 480px) and (orientation: landscape) {
+  h1 {
+    font-size: clamp(16px, 3vw, 20px);
+  }
+
+  .container {
+    height: clamp(4rem, 7vh, 5rem);
+    width: clamp(7rem, 12vw, 8rem);
+    font-size: clamp(18px, 3vw, 24px);
+  }
+
+  .number {
+    font-size: clamp(32px, 6vw, 40px);
+  }
+
+  .btns {
+    height: clamp(2rem, 4vh, 2.5rem);
+    width: clamp(6rem, 10vw, 7rem);
+    font-size: clamp(10px, 1.8vw, 14px);
+  }
+
+  .home {
+    left: clamp(7.5rem, 12vw, 8.5rem);
+  }
+
+  .between {
+    font-size: clamp(10px, 1.8vw, 12px);
+  }
+
+  input[type="number"] {
+    height: clamp(3rem, 5vh, 3.5rem);
+    width: clamp(8rem, 15vw, 10rem);
+    font-size: clamp(16px, 2.8vw, 20px);
+  }
+
+  form,
+  .right {
+    width: clamp(200px, 40vw, 240px);
+  }
+
+  .status {
+    font-size: clamp(12px, 2vw, 14px);
+    margin-bottom: 1rem;
+  }
+
+  .score,
+  .highscore {
+    font-size: clamp(12px, 2vw, 14px);
+  }
+
+  .toast {
+    font-size: clamp(10px, 1.8vw, 12px);
+    padding: 0.8rem 1rem;
+    min-width: clamp(180px, 65vw, 200px);
+  }
+}
+
+/* Extra Small Devices */
+@media screen and (max-width: 360px) and (orientation: landscape) {
+  .again,
+  .home {
+    font-size: clamp(8px, 1.5vw, 10px);
+    height: clamp(1.8rem, 3.5vh, 2rem);
+    width: clamp(5rem, 8vw, 6rem);
+  }
+
+  .between {
+    font-size: clamp(8px, 1.5vw, 10px);
+  }
+
+  h1 {
+    font-size: clamp(14px, 2.5vw, 16px);
+  }
+
+  .container {
+    height: clamp(3.5rem, 6vh, 4rem);
+    width: clamp(6rem, 10vw, 7rem);
+  }
+
+  .number {
+    font-size: clamp(28px, 5vw, 32px);
+  }
+}

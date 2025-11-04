@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Guess The Secret Number</title>
+  </head>
+  <body>
+    <header>
+      <button class="btns again">Again!</button>
+      <button class="btns home" onclick="window.location.href='../index.html'">
+        Home
+      </button>
+      <p class="between">(Between 1 and 20)</p>
+      <h1>Guess My Number!</h1>
+      <div class="container"><p class="number">?</p></div>
+    </header>
+    <main>
+      <section>
+        <form>
+          <input type="number" class="guess" />
+          <input type="button" value="Check!" class="btns check" />
+        </form>
+      </section>
+      <section class="right">
+        <p class="status">Start guessing...</p>
+        <p class="score">💯 Score:<span class="curScore">20</span></p>
+        <p clas="highscore">🥇 Highscore:<span class="hiscore">0</span></p>
+      </section>
+    </main>
+    <div class="toast" id="toast"></div>
+    <div class="orientation-overlay" id="orientationOverlay">
+      <div class="orientation-message">
+        <div class="rotate-icon">📱</div>
+        <h2>Please Rotate Your Device</h2>
+        <p>This game is best played in portrait mode</p>
+        <p>Please rotate your device to continue</p>
+      </div>
+    </div>
+    <script src="script/script.js"></script>
+  </body>
+</html>
